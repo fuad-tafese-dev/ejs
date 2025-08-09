@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light background for the page */
+            padding-top: 50px;
+        }
+
+        .container {
+            max-width: 600px; /* Limit the width for better readability */
+            margin-top: 20px;
+            padding: 30px;
+            background-color: #ffffff; /* White background for the to-do list */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Shadow effect */
+        }
+
+        h1 {
+            color: #17a2b8; /* Use Bootstrap's info color */
+            text-align: center; /* Center align the title */
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style: none; /* Remove bullet points */
+            padding: 0;
+        }
+
+        li {
+            background-color: #e9ecef; /* Light gray background for items */
+            padding: 10px;
+            margin-bottom: 10px; /* Spacing between items */
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between; /* Space between text and delete button */
+            align-items: center;
+        }
+
+        .btn-add {
+            width: 100%; /* Full-width button */
+        }
+
+        input[type="text"] {
+            width: calc(100% - 80px); /* Input takes most space, button takes the rest */
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .add-item-container {
+            display: flex;
+            gap: 10px; /* Gap between input and button */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1><%= currentDay %> To-Do List</h1>
+        <ul class="list-group">
+            <% for (var i = 0; i < newListItem.length; i++) { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <%= newListItem[i] %>
+                <form action="/delete" method="post" style="display:inline;">
+                    <input type="hidden" name="itemIndex" value="<%= i %>">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                </form>
+            </li>
+            <% } %>
+        </ul>
+        <!-- Add Item Form -->
+        <form action="/" method="post" class="mt-4 add-item-container">
+            <input type="text" name="newItem" class="form-control" placeholder="New Item" required>
+            <button type="submit" class="btn btn-info btn-add">Add</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
